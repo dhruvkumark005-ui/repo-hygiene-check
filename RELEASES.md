@@ -1,40 +1,36 @@
 # Release process
 
-A release can be created either by pushing a matching version tag or by
-manually running the release workflow.
+Releases are built by GitHub Actions from the protected `main` branch. The workflow validates the release tag against the version in `pyproject.toml`, builds the packages and Windows executable, smoke-tests the outputs, generates checksums, and publishes a GitHub Release.
 
-## Create a release from GitHub
+## Publish a release
 
-1. Open the repository's **Actions** tab.
-2. Select **Windows and Python releases**.
-3. Select **Run workflow**.
-4. Choose the tested `main` branch.
-5. Enter the tag matching `pyproject.toml` (the current version is `v0.1.0`).
-6. Run the workflow and inspect the build result.
+1. Confirm the full CI matrix and CodeQL checks pass on `main`.
+2. Confirm `pyproject.toml` and `repo_quality_kit.py` contain the same release version.
+3. Update `CHANGELOG.md` and review the release diff.
+4. Open **Actions → Repo Quality Kit Windows Release → Run workflow**.
+5. Select `main` and enter the exact version tag, for example `v0.2.0`.
+6. Run the workflow and inspect every job and asset.
+7. Verify the published files and SHA-256 checksums on the Releases page.
 
-The workflow validates the tag against the package version, builds and
-smoke-tests a Windows x64 executable, creates a portable ZIP, builds a Python
-wheel and source distribution, writes SHA-256 checksums, and creates the
-GitHub Release.
+Alternatively, a maintainer can push a matching `vX.Y.Z` tag after the release commit is on `main`.
 
-## Release assets
+## Assets
 
-- `repo-hygiene-check.exe` — standalone Windows x64 CLI
-- `repo-hygiene-check-windows-x64.zip` — executable with README and MIT licence
-- `.whl` — platform-independent Python wheel
-- `.tar.gz` — Python source distribution
-- `SHA256SUMS.txt` — SHA-256 hashes for the assets
+- `repoquality.exe` — standalone Windows x64 CLI.
+- `RepoQualityKit-windows-x64.zip` — executable, installer, uninstaller, README, and MIT licence.
+- `repo_quality_kit-<version>-py3-none-any.whl` — Python wheel.
+- `repo_quality_kit-<version>.tar.gz` — source distribution.
+- `SHA256SUMS.txt` — SHA-256 hashes for release assets.
+- GitHub-generated source ZIP and TAR archives for the tagged source.
 
-GitHub also provides source-code ZIP and TAR archives for the tagged commit.
+The standalone binary targets Windows x64. The Python wheel and source distribution support Python 3.10+ on supported platforms.
 
 ## Maintainer checklist
 
-- [ ] Update the version in `pyproject.toml` and `repo_hygiene_check.py`.
-- [ ] Update `CHANGELOG.md`.
-- [ ] Confirm CI passes on Windows, macOS, and Linux.
-- [ ] Review the source and release notes.
-- [ ] Create the release using the workflow above or push the matching `vX.Y.Z` tag.
-- [ ] Verify every asset and checksum on the Releases page.
-
-The first standalone binary target is Windows x64. The wheel and source
-distribution are installable on other supported platforms.
+- [ ] Update package and module versions together.
+- [ ] Update the changelog and release notes.
+- [ ] Confirm all CI and CodeQL checks pass.
+- [ ] Review package contents and executable behavior.
+- [ ] Run the release workflow from `main`.
+- [ ] Download and verify each release asset and checksum.
+- [ ] Update the GitHub Action example to the new version tag.
