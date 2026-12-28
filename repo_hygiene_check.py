@@ -5,9 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
+
+__version__ = "0.1.0"
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,14 @@ CHECKS = (
 )
 
 
+def _is_nonempty_file(path: Path) -> bool:
+    """Return whether path is a readable, non-empty regular file."""
+    try:
+        return path.is_file() and path.stat().st_size > 0
+    except OSError:
+        return False
+
+
 def _find_match(root: Path, check: Check) -> str | None:
     """Return the first matching relative path, or None."""
     for relative in check.paths:
@@ -35,15 +45,19 @@ def _find_match(root: Path, check: Check) -> str | None:
         if check.kind == "directory" and candidate.is_dir():
             return relative
 
-        if check.kind == "file" and candidate.is_file():
+        if check.kind == "file" and _is_nonempty_file(candidate):
             return relative
 
         if check.kind == "workflow" and candidate.is_dir():
-            if any(
-                item.is_file() and item.suffix.lower() in {".yml", ".yaml"}
-                for item in candidate.iterdir()
-            ):
-                return relative
+            try:
+                if any(
+                    item.suffix.lower() in {".yml", ".yaml"}
+                    and _is_nonempty_file(item)
+                    for item in candidate.iterdir()
+                ):
+                    return relative
+            except OSError:
+                continue
 
     return None
 
@@ -92,11 +106,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Print a machine-readable JSON report.",
     )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
     args = parser.parse_args(argv)
 
     try:
         report = audit_repository(Path(args.path))
-    except (OSError, ValueError) as exc:
+    except (OSError, RuntimeError, ValueError) as exc:
         print(f"repo-hygiene-check: {exc}", file=sys.stderr)
         return 2
 
