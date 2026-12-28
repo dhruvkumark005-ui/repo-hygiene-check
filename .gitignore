@@ -1,26 +1,40 @@
-# Python bytecode and caches
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
-# Virtual environments and environment variables
+# Virtual environments
 .venv/
 venv/
-.env
-.env.*
+env/
 
-# Build and packaging output
+# Environment files: only the safe template may be tracked
+.env*
+!.env.example
+
+# Build and package output
 build/
 dist/
 *.egg-info/
 *.spec
 
-# Editors and operating systems
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# IDE and editor state
 .vscode/
 .idea/
+*.swp
+*.swo
+
+# Operating systems
 .DS_Store
 Thumbs.db
+Desktop.ini
