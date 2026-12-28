@@ -1,0 +1,61 @@
+name: Windows and Python releases
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Python wheel and source archive
+        run: |
+          python -m pip install --upgrade build
+          python -m build --outdir dist
+      - name: Build standalone Windows executable
+        run: |
+          python -m pip install --upgrade pyinstaller
+          pyinstaller --noconfirm --clean --onefile --console --name repo-hygiene-check --distpath dist --workpath build/pyinstaller repo_hygiene_check.py
+      - name: Smoke-test Windows executable
+        shell: pwsh
+        run: |
+          .\dist\repo-hygiene-check.exe --version
+          .\dist\repo-hygiene-check.exe . --json
+      - name: Create portable Windows ZIP
+        shell: pwsh
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "repo-hygiene-check-windows"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          Copy-Item .\dist\repo-hygiene-check.exe, .\README.md, .\LICENSE -Destination $bundle
+          Compress-Archive -Path (Join-Path $bundle "*") -DestinationPath .\dist\repo-hygiene-check-windows-x64.zip -Force
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem .\dist -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" }
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($file.Name)"
+          }
+          $lines | Set-Content .\dist\SHA256SUMS.txt -Encoding ascii
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $assets = Get-ChildItem .\dist -File | Select-Object -ExpandProperty FullName
+          gh release create "$env:GITHUB_REF_NAME" @assets --title "Repo Hygiene Check $env:GITHUB_REF_NAME" --generate-notes
