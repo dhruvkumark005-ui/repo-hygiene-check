@@ -2,7 +2,7 @@
 
 ## Scope
 
-Repo Hygiene Check is a local command-line utility. It inspects repository
+Repo Quality Kit is a local command-line utility. It inspects repository
 paths and file sizes; it does not execute project code or upload repository
 contents.
 
