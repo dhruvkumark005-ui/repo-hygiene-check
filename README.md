@@ -1,28 +1,30 @@
 # Repo Hygiene Check
 
+[![Tests](https://github.com/dhruvkumark005-ui/repo-hygiene-check/actions/workflows/tests.yml/badge.svg)](https://github.com/dhruvkumark005-ui/repo-hygiene-check/actions/workflows/tests.yml)
+
 A small, dependency-free Python command-line tool that checks whether a software
 repository contains a few useful project-maintenance basics.
 
-This is an early-stage utility. It reports whether common files and folders are
-present; it does **not** evaluate the quality, correctness, security, or legal
-validity of their contents.
+This is an early-stage utility. It checks for expected paths and non-empty files;
+it does **not** evaluate the quality, correctness, security, or legal validity of
+their contents.
 
 ## Checks
 
-- README documentation
-- An open-source licence file
-- `.gitignore` rules
+- Non-empty README documentation
+- A non-empty open-source licence file
+- Non-empty `.gitignore` rules
 - Common project configuration (`pyproject.toml`, `package.json`,
   `Cargo.toml`, or `go.mod`)
 - A `tests/` or `test/` directory
-- At least one YAML workflow in `.github/workflows/`
+- At least one non-empty YAML file in `.github/workflows/`
 
 ## Requirements
 
 - Python 3.10 or newer
-- No third-party dependencies
+- No third-party runtime dependencies
 
-## Usage
+## Run from a checkout
 
 Inspect the current directory:
 
@@ -42,10 +44,36 @@ Print JSON for scripts or other tooling:
 python repo_hygiene_check.py . --json
 ```
 
-The command exits with:
-- `0` when every check passes
-- `1` when one or more checks are missing
-- `2` when the supplied path is invalid or cannot be inspected
+Show the installed version:
+
+```bash
+python repo_hygiene_check.py --version
+```
+
+## Install as a command
+
+```bash
+python -m pip install .
+repo-hygiene-check /path/to/project
+```
+
+For local development, use an editable install:
+
+```bash
+python -m pip install -e .
+```
+
+## Exit codes
+
+- `0` — every check passed
+- `1` — one or more checks are missing
+- `2` — the supplied path is invalid or cannot be inspected
+
+## JSON output
+
+The JSON report contains the absolute repository path, the number of passed
+checks, the total number of checks, and an entry for each check. Each entry
+contains its name, boolean result, and matching relative path (or `null`).
 
 ## Run tests
 
@@ -55,14 +83,19 @@ python -m unittest discover -s tests -v
 
 ## Limitations
 
-A passing result only means the expected paths were found. The tool does not
-inspect file contents, validate licence terms, run tests, or confirm that a
-workflow succeeds.
+A passing result means only that the expected files and folders were found and
+that checked files are non-empty. The tool does not parse YAML, validate licence
+terms, run a project's tests, inspect configuration semantics, or confirm that
+a workflow succeeds.
 
 ## Contributing
 
-Bug reports and focused improvements are welcome. Please include reproduction
-steps and tests for behavioural changes.
+Bug reports and focused improvements are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for development and pull request guidance.
+
+## Security
+
+Please see [SECURITY.md](SECURITY.md) for vulnerability-reporting guidance.
 
 ## Licence
 
