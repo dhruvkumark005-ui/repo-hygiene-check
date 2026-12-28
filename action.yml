@@ -1,0 +1,48 @@
+name: Repo Quality Kit
+description: Audit repository readiness signals and report actionable missing project files.
+
+inputs:
+  path:
+    description: Repository directory to audit.
+    required: false
+    default: .
+  fail-on-missing:
+    description: Fail the workflow step when any readiness check is missing.
+    required: false
+    default: 'true'
+
+outputs:
+  score:
+    description: Readiness score from 0 to 100.
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: Readiness grade from A to F.
+    value: ${{ steps.audit.outputs.grade }}
+  passed:
+    description: Number of checks that passed.
+    value: ${{ steps.audit.outputs.passed }}
+  total:
+    description: Total number of checks.
+    value: ${{ steps.audit.outputs.total }}
+  ecosystems:
+    description: Detected development ecosystems.
+    value: ${{ steps.audit.outputs.ecosystems }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - name: Audit repository
+      id: audit
+      shell: pwsh
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        FAIL_ON_MISSING: ${{ inputs.fail-on-missing }}
+      run: |
+        $arguments = @($env:INPUT_PATH, '--format', 'github-actions')
+        if ($env:FAIL_ON_MISSING -eq 'false') { $arguments += '--no-fail' }
+        & python (Join-Path $env:GITHUB_ACTION_PATH 'repo_quality_kit.py') @arguments
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
