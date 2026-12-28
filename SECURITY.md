@@ -2,9 +2,9 @@
 
 ## Scope
 
-Repo Hygiene Check is a local command-line utility. It inspects repository
-paths and file sizes; it does not execute project code or upload repository
-contents.
+Repo Quality Kit is a local command-line utility and reusable GitHub Action. The
+CLI inspects repository metadata and selected marker files; it does not execute
+the target project's code or upload repository contents.
 
 ## Reporting a vulnerability
 
@@ -15,7 +15,7 @@ is enabled. If private reporting is unavailable, contact the maintainer through
 the GitHub profile and request a private channel before sharing technical
 details.
 
-Include the affected version, the impact, and clear reproduction steps. Do not
+Include the affected version, impact, and clear reproduction steps. Do not
 include real credentials or personal data in the report.
 
 ## Supported versions

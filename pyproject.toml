@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "repo-hygiene-check"
-version = "0.1.0"
-description = "A dependency-free CLI for checking basic software repository hygiene."
+name = "repo-quality-kit"
+version = "0.2.0"
+description = "A cross-ecosystem repository readiness auditor and GitHub Action."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
@@ -23,10 +23,10 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Topic :: Software Development :: Quality Assurance",
 ]
-keywords = ["repository", "developer-tools", "cli", "hygiene"]
+keywords = ["repository-audit", "developer-tools", "github-action", "project-readiness"]
 
 [project.scripts]
-repo-hygiene-check = "repo_hygiene_check:main"
+repoquality = "repo_quality_kit:main"
 
 [project.urls]
 Homepage = "https://github.com/dhruvkumark005-ui/repo-hygiene-check"
@@ -34,4 +34,4 @@ Repository = "https://github.com/dhruvkumark005-ui/repo-hygiene-check"
 Issues = "https://github.com/dhruvkumark005-ui/repo-hygiene-check/issues"
 
 [tool.setuptools]
-py-modules = ["repo_hygiene_check"]
+py-modules = ["repo_quality_kit", "repo_hygiene_check"]
