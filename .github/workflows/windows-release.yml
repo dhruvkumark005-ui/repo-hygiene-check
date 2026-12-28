@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Version tag to release (must match pyproject.toml, e.g. v0.1.0)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -23,6 +29,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate requested release version
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag_name }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          if ($env:GITHUB_EVENT_NAME -eq "push") { $tag = $env:GITHUB_REF_NAME }
+          if ($tag -notmatch '^v\d+\.\d+\.\d+$') { throw "Release tag must use vMAJOR.MINOR.PATCH, got: $tag" }
+          $version = python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          if ($tag -ne "v$version") { throw "Tag $tag does not match pyproject.toml version v$version" }
+          "RELEASE_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
       - name: Build Python wheel and source archive
         run: |
           python -m pip install --upgrade build
@@ -58,4 +75,8 @@ jobs:
         shell: pwsh
         run: |
           $assets = Get-ChildItem .\dist -File | Select-Object -ExpandProperty FullName
-          gh release create "$env:GITHUB_REF_NAME" @assets --title "Repo Hygiene Check $env:GITHUB_REF_NAME" --generate-notes
+          if ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch") {
+            gh release create "$env:RELEASE_TAG" @assets --target "$env:GITHUB_SHA" --title "Repo Hygiene Check $env:RELEASE_TAG" --generate-notes
+          } else {
+            gh release create "$env:RELEASE_TAG" @assets --title "Repo Hygiene Check $env:RELEASE_TAG" --generate-notes
+          }
