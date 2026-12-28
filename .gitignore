@@ -1,9 +1,26 @@
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and environment variables
 .venv/
 venv/
 .env
-.coverage
-.pytest_cache/
+.env.*
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+*.spec
+
+# Editors and operating systems
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
