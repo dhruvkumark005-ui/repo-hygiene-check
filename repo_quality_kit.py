@@ -232,9 +232,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     score = report["summary"]["score"]
     below_threshold = args.min_score is not None and score < args.min_score
     has_missing_checks = report["summary"]["passed"] != report["summary"]["total"]
-    if not args.no_fail and (below_threshold or has_missing_checks):
-        return 1
-    return 0
+
+    # --no-fail is an explicit override. When --min-score is supplied, use
+    # that threshold as the readiness policy instead of requiring every
+    # presence check to pass. Without a threshold, keep strict default mode.
+    if args.no_fail:
+        return 0
+    if args.min_score is not None:
+        return 1 if below_threshold else 0
+    return 1 if has_missing_checks else 0
 
 
 if __name__ == "__main__":
