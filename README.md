@@ -14,6 +14,14 @@
 
 ---
 
+## What problem it solves
+
+Software repositories frequently begin without the basic files that make a project understandable, maintainable, and ready for collaboration. Developers often discover these gaps late: a README is missing, the licence is unclear, ignore rules are absent, tests or CI are not visible, or contribution and security guidance has never been written.
+
+Repo Quality Kit provides one repeatable baseline check before a handoff, open-source release, or maintenance review. It detects ten repository-readiness signals across 14 development ecosystem families, identifies the exact file or folder evidence for each result, and returns a score that can be consumed locally or in CI.
+
+It deliberately does **not** claim to find arbitrary source-code bugs, inspect vulnerabilities, run the target project's tests, validate licence terms, or certify software quality. Use dedicated tests, code review, dependency scanners, and security analysis for those jobs.
+
 ## What it does
 
 Repo Quality Kit checks whether a software repository contains a useful set of maintenance and project-readiness signals. It recognizes project markers across 14 development ecosystems and reports evidence for each check.
@@ -111,16 +119,18 @@ To uninstall, run `Uninstall-RepoQualityKit.ps1` from the extracted release fold
 
 **Windows trust note:** the initial executable is not code-signed. Windows may display a SmartScreen warning for an unfamiliar publisher. Download only from the official Releases page and verify the SHA-256 checksum. Do not bypass warnings for files from other sources.
 
-### Python 3.10+
+### Python 3.10+ — Windows, macOS, and Linux
 
-Download the wheel from the Releases page, then install the downloaded file:
+The wheel is pure Python and works on supported Python installations across Windows, macOS, and Linux. Install the published GitHub Release asset directly:
 
-```powershell
-python -m pip install .\repo_quality_kit-0.2.0-py3-none-any.whl
+```bash
+python -m pip install "https://github.com/dhruvkumark005-ui/repo-hygiene-check/releases/download/v0.2.0/repo_quality_kit-0.2.0-py3-none-any.whl"
 repoquality --version
 ```
 
-The source distribution is also attached to each release. A PyPI installation command is intentionally not advertised until the package is actually published to PyPI.
+On systems where Python is named `python3`, substitute that command. For a clean installation, use a virtual environment. The source archive is also attached to the release.
+
+**PyPI status:** the project has not been published to PyPI yet. Therefore `pip install repo-quality-kit` is not currently an installation route; use the official release URL above until a PyPI publication is announced.
 
 ## Quickstart
 
@@ -130,6 +140,10 @@ repoquality . --format json
 repoquality . --format markdown
 repoquality . --min-score 80
 ```
+
+### Why the command is named `repoquality`
+
+The product is called **Repo Quality Kit**. Its installed terminal command is `repoquality`: short to type, easy to remember, and suitable for shell scripts and CI. The GitHub repository keeps the original `repo-hygiene-check` URL for continuity; the product and command name are intentionally cleaner.
 
 ### CLI reference
 
@@ -144,8 +158,8 @@ repoquality [PATH] [--format text|json|markdown|github-actions]
 | `--format json` | Emit machine-readable JSON |
 | `--format markdown` | Emit a Markdown report |
 | `--format github-actions` | Write supported outputs to `GITHUB_OUTPUT` |
-| `--min-score 80` | Return failure when the score is below 80 |
-| `--no-fail` | Report missing checks without returning the readiness failure code |
+| `--min-score 80` | Use a threshold: pass at 80 or above, fail below 80 |
+| `--no-fail` | Always return success after reporting, overriding strict checks and the score threshold |
 | `--version` | Print the installed version |
 
 | Exit code | Meaning |
