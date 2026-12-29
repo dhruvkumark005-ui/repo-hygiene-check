@@ -128,6 +128,21 @@ class RepoQualityKitTests(unittest.TestCase):
         self.assertEqual(failing, 1)
         self.assertEqual(passing, 0)
 
+    def test_min_score_uses_threshold_instead_of_strict_all_checks_policy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_complete_repo(root)
+            (root / "SECURITY.md").unlink()
+
+            with contextlib.redirect_stdout(io.StringIO()):
+                above_threshold = main([str(root), "--min-score", "80"])
+                below_threshold = main([str(root), "--min-score", "100"])
+                explicit_override = main([str(root), "--min-score", "100", "--no-fail"])
+
+        self.assertEqual(above_threshold, 0)
+        self.assertEqual(below_threshold, 1)
+        self.assertEqual(explicit_override, 0)
+
     def test_min_score_rejects_values_outside_percentage_range(self):
         with self.assertRaises(SystemExit) as exc:
             main([".", "--min-score", "101"])
