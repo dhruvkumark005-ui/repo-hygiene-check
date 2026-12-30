@@ -18,17 +18,17 @@ Do not attach private repositories, credentials, API keys, or customer data.
 The runtime has no third-party dependencies. Python 3.10 or newer is required.
 
 ```bash
-git clone https://github.com/dhruvkumark005-ui/repo-hygiene-check.git
-cd repo-hygiene-check
+git clone https://github.com/dhruvkumark005-ui/repo-quality-kit.git
+cd repo-quality-kit
 python -m unittest discover -s tests -v
-python repo_hygiene_check.py .
+python repo_quality_kit.py .
 ```
 
 To test the packaged command locally:
 
 ```bash
 python -m pip install -e .
-repo-hygiene-check .
+repoquality .
 ```
 
 ## Pull requests
