@@ -4,8 +4,8 @@
 
 **A local-first repository readiness auditor and reusable GitHub Action for healthier software projects.**
 
-[![CI](https://github.com/dhruvkumark005-ui/repo-hygiene-check/actions/workflows/ci.yml/badge.svg)](https://github.com/dhruvkumark005-ui/repo-hygiene-check/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/dhruvkumark005-ui/repo-hygiene-check/actions/workflows/codeql.yml/badge.svg)](https://github.com/dhruvkumark005-ui/repo-hygiene-check/actions/workflows/codeql.yml)
+[![CI](https://github.com/dhruvkumark005-ui/repo-quality-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/dhruvkumark005-ui/repo-quality-kit/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/dhruvkumark005-ui/repo-quality-kit/actions/workflows/codeql.yml/badge.svg)](https://github.com/dhruvkumark005-ui/repo-quality-kit/actions/workflows/codeql.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
@@ -32,7 +32,7 @@ It is designed for developers who want a quick, repeatable baseline—not a repl
 
 ## Demo
 
-A terminal recording is the most accurate demonstration of this command-line tool. A short, real CLI recording will be added here after the first public release; no mock product screenshot is used.
+A real terminal recording is not published yet. We will add a short capture after recording the released CLI and its actual output; no mock product screenshot is used.
 
 To record one on Windows:
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ### Windows x64 — recommended
 
-1. Open the [Releases page](https://github.com/dhruvkumark005-ui/repo-hygiene-check/releases).
+1. Open the [Releases page](https://github.com/dhruvkumark005-ui/repo-quality-kit/releases).
 2. Download `RepoQualityKit-windows-x64.zip`.
 3. Extract the **entire** ZIP to a folder.
 4. Open PowerShell in that extracted folder and run:
@@ -124,7 +124,7 @@ To uninstall, run `Uninstall-RepoQualityKit.ps1` from the extracted release fold
 The wheel is pure Python and works on supported Python installations across Windows, macOS, and Linux. Install the published GitHub Release asset directly:
 
 ```bash
-python -m pip install "https://github.com/dhruvkumark005-ui/repo-hygiene-check/releases/download/v0.2.0/repo_quality_kit-0.2.0-py3-none-any.whl"
+python -m pip install "https://github.com/dhruvkumark005-ui/repo-quality-kit/releases/download/v0.2.0/repo_quality_kit-0.2.0-py3-none-any.whl"
 repoquality --version
 ```
 
@@ -143,7 +143,7 @@ repoquality . --min-score 80
 
 ### Why the command is named `repoquality`
 
-The product is called **Repo Quality Kit**. Its installed terminal command is `repoquality`: short to type, easy to remember, and suitable for shell scripts and CI. The GitHub repository keeps the original `repo-hygiene-check` URL for continuity; the product and command name are intentionally cleaner.
+The product is called **Repo Quality Kit**. Its installed terminal command is `repoquality`: short to type, easy to remember, and suitable for shell scripts and CI. The canonical GitHub repository is `repo-quality-kit`; the product is Repo Quality Kit and the installed terminal command is `repoquality`.
 
 ### CLI reference
 
@@ -187,7 +187,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dhruvkumark005-ui/repo-hygiene-check@v0.2.0
+      - uses: dhruvkumark005-ui/repo-quality-kit@v0.2.0
         id: repo-quality
         with:
           path: .
@@ -203,8 +203,8 @@ Action outputs: `score`, `grade`, `passed`, `total`, and `ecosystems`.
 Requirements: Python 3.10 or newer and Git.
 
 ```powershell
-git clone https://github.com/dhruvkumark005-ui/repo-hygiene-check.git
-cd repo-hygiene-check
+git clone https://github.com/dhruvkumark005-ui/repo-quality-kit.git
+cd repo-quality-kit
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip build
@@ -219,7 +219,7 @@ There are no application secrets or environment variables to configure. No `.env
 ### Project layout
 
 ```text
-repo-hygiene-check/
+repo-quality-kit/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/       # Bug and feature request templates
 │   └── workflows/            # CI, CodeQL, and Windows release automation
