@@ -29,9 +29,9 @@ keywords = ["repository-audit", "developer-tools", "github-action", "project-rea
 repoquality = "repo_quality_kit:main"
 
 [project.urls]
-Homepage = "https://github.com/dhruvkumark005-ui/repo-hygiene-check"
-Repository = "https://github.com/dhruvkumark005-ui/repo-hygiene-check"
-Issues = "https://github.com/dhruvkumark005-ui/repo-hygiene-check/issues"
+Homepage = "https://github.com/dhruvkumark005-ui/repo-quality-kit"
+Repository = "https://github.com/dhruvkumark005-ui/repo-quality-kit"
+Issues = "https://github.com/dhruvkumark005-ui/repo-quality-kit/issues"
 
 [tool.setuptools]
 py-modules = ["repo_quality_kit", "repo_hygiene_check"]
