@@ -143,7 +143,7 @@ repoquality . --min-score 80
 
 ### Why the command is named `repoquality`
 
-The product is called **Repo Quality Kit**. Its installed terminal command is `repoquality`: short to type, easy to remember, and suitable for shell scripts and CI. The canonical GitHub repository is `repo-quality-kit`; the product is Repo Quality Kit and the installed terminal command is `repoquality`.
+The product is called **Repo Quality Kit**. Its installed terminal command is `repoquality`: short to type, easy to remember, and suitable for shell scripts and CI. The canonical GitHub repository is `repo-quality-kit`.
 
 ### CLI reference
 
